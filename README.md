@@ -4,15 +4,36 @@ Generate portfolio statistics
 
 ## Features
 
-- Feature 1
-- Feature 2
-- Feature 3
+- Calculate metrics across all portfolio tools
+- Summary statistics (total PnL, win rate, average PnL)
+- Advanced metrics (Sharpe ratio, max drawdown, volatility)
+- Export to JSON/CSV
+- CLI interface
 
 ## Usage
 
 ```bash
-pip install portfolio-metrics
-python -m src.cli
+# Basic usage - calculate metrics from trades
+python -m src.cli trades.json
+
+# Verbose output
+python -m src.cli trades.json -v
+
+# Export to JSON
+python -m src.cli trades.json -o output.json
+
+# Export to CSV
+python -m src.cli trades.json -o output.csv --format csv
+```
+
+## Input Format
+
+```json
+[
+  {"symbol": "AAPL", "pnl": 100},
+  {"symbol": "AAPL", "pnl": -50},
+  {"symbol": "GOOG", "pnl": 75}
+]
 ```
 
 ## Testing
